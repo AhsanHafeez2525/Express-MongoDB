@@ -35,6 +35,19 @@ app.put('/', async (req, res) => {
 	res.send({ name: 'update api' });
 	console.log(req.body);
 });
+app.put('/:name', async (req, res) => {
+	let data = await dbConnect();
+
+	let result = data.updateOne(
+		// { name: 'hafeez satti' },
+		// { $set: { price: 20 } }
+		{ name: req.params.name },
+		{ $set: req.body }
+	);
+
+	res.send({ name: 'update api' });
+	console.log(req.body);
+});
 
 app.listen(5000, () => {
 	console.log('server is running at port');
